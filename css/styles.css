@@ -1,0 +1,149 @@
+/* The idea here is that because CSS is good
+at controlling style, we encapsulate our
+element view states with css classes. I find
+that a good way to work is to define a
+"default" state using a given element class
+name, and then an alternate state using an
+additional class name; usually loosely describing
+the state in the class name itself.
+
+For instance, say we have a navigation element,
+and we want to control whether or not it is
+shown on the screen via a button click. We
+decide that by default the main navigation should
+be either hidden or moved off the canvas, and then revealed only if
+the user chooses to reveal it.
+
+We can take care of the visuals in CSS, but for the
+button interaction we will need some javascript
+(which I will write in a separate file).
+
+First that navigation element needs to have a default 
+state. We'll keep the CSS exceedingly simple, but I'm
+sure you can imagine that you might want to style
+your navigation in other ways. */
+
+/** default page styling **/
+html { 
+    font-size: 62.5%; 
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-size: 1.8rem;
+    font-family: sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: on;
+    -moz-text-size-adjust: on;
+    -ms-text-size-adjust: on;
+}
+
+a{
+    display: block;
+    color: #d47332;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #6d3535;
+    padding: 2%;
+    position: relative; 
+}
+
+svg {
+    width: 5rem;
+    height: 5rem;
+    display:flex;
+}
+
+/* default state: style nav and then move it off to the left of the canvas */
+.sliding-nav {
+    position: absolute;
+    left: 0;
+    top:0;
+}
+
+nav{
+    background-color: #6d3535;
+    min-width: 30rem;
+    height: 100vh; /** this forces to navigation to span all the way to bottom of the browser viewport **/
+}
+
+ul.menu-links {
+    list-style-type: none;
+    padding: 0;
+    margin: 5rem 0 0;
+    margin-left:0;
+}
+
+li {
+    border-bottom: 2px solid #9c6700;
+    text-align:center;  
+}
+
+li a {
+    line-height: 4;
+    text-decoration: none;
+}
+
+/** hover states/pressed states **/
+li:hover { background: #d47332; }
+li a:hover { color: #6d3535; }
+
+/* this will be the event button but for now style it */
+.toggle-icon span {
+    width: 6rem;
+    height: 1rem;
+    margin-bottom: 6px;
+    border-radius: 10rem;
+    background-color: #d47332;
+    display: block;
+    position: relative;
+    cursor: pointer;
+}
+
+/**  toggle hover **/
+.toggle-icon:hover span { background-color:#d89f14; }
+
+/** remove the top span - just during active state **/
+.is-active .toggle-icon span:first-child{ display: none; }
+
+/** rotate the 2nd and last spans to form an 'x' **/
+.is-active .toggle-icon span:nth-child(2){
+    transform: rotate(-45deg);
+    top:10px;
+}
+
+.is-active .toggle-icon span:last-child{
+    transform: rotate(45deg);
+    bottom: 5px;
+}
+
+/* Removes the blue outine in Chrome */
+.toggle-icon:focus { outline: 0; }
+
+/* 
+ - Find the width of the element and move it that far to the left to be off the canvas. For example, if your menu is sized at 300px then move off the canvas by that much. 
+ - In this case, we just want to move the main-nav off canvas, not the toggle-nav 
+ */
+.sliding-nav{
+    left: -30rem; 
+    transition: left 1s ease-in-out;
+}
+
+/* 
+
+That's our default state done, now we'll add an active state (class) via javascript.
+
+Once that's done we can set the left property of the element to 0, positioning it back on the screen. Adding animation makes for a smoother transition between states
+*/
+
+.is-active .sliding-nav{
+    top: 0;
+    left: 0%;
+    transition: left 1s ease-in-out;
+}
+
